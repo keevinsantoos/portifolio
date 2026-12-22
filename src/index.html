@@ -25,12 +25,12 @@
         <a href="#sobre">Sobre</a>
         <a href="#habilidades">Habilidades</a>
         <a href="#experiencia">Experiência</a>
-        <a href="#projetos">Projetos</a>
+        <a href="#projetos">Galeria</a>
         <a href="#formacao">Formação</a>
         <a href="#contato">Contato</a>
       </nav>
       <div class="header-meta">
-        <span class="availability"><span class="availability-dot" aria-hidden="true"></span>Status a confirmar</span>
+        <span class="availability">Belém · PA</span>
         <time class="local-clock" data-local-clock>--:--</time>
       </div>
     </header>
@@ -114,7 +114,6 @@
           </article>
           <article class="experience-card" data-reveal>
             <div class="card-topline"><span class="company-mark"><img class="company-logo company-logo-seduc" src="public/institution-logos/seduc-pa-dark.png" alt="Logo da Secretaria de Educação e do Governo do Estado do Pará" width="720" height="243"></span><span class="period">2025 — Presente</span></div>
-            <p class="eyebrow">SITE: NÃO INFORMADO</p>
             <h3>Desenvolvedor · Infraestrutura de Educação Digital</h3>
             <p class="card-subtitle">SEDUC-PA (Secretaria de Educação do Pará) — CISEB</p>
             <ul class="detail-list">
@@ -126,7 +125,6 @@
           </article>
           <article class="experience-card" data-reveal>
             <div class="card-topline"><span class="company-mark"><img class="company-logo company-logo-tramontina" src="public/institution-logos/tramontina.svg" alt="Tramontina" width="734" height="111"></span><span class="period">2024 — 2026</span></div>
-            <p class="eyebrow">SITE: NÃO INFORMADO</p>
             <h3>Assistente de TI · Infraestrutura de Redes &amp; Manutenção de Sistemas</h3>
             <p class="card-subtitle">TRAMONTINA BELÉM S/A</p>
             <ul class="detail-list">
@@ -138,17 +136,44 @@
         </div>
       </section>
 
-      <section class="projects-section portfolio-section" id="projetos" aria-labelledby="projects-title">
+      <section class="projects-section portfolio-section" id="projetos" aria-labelledby="gallery-title">
         <div class="section-heading" data-reveal>
-          <div><p class="eyebrow"><span class="eyebrow-line"></span>PROJETOS EM DESTAQUE</p><h2 id="projects-title">Sistemas construídos do zero</h2></div>
-          <p class="section-description">Da concepção ao deploy, incluindo documentação técnica.</p>
+          <div><p class="eyebrow"><span class="eyebrow-line"></span>GALERIA</p><h2 id="gallery-title">Projetos e eventos</h2></div>
+          <p class="section-description">Explore os projetos que desenvolvi e os eventos dos quais participei. Navegue para os lados para ver mais.</p>
         </div>
-        <div class="project-grid">
-          <article class="project-card project-featured" data-reveal>
+        <div class="project-gallery" data-project-gallery>
+          <div class="gallery-toolbar">
+            <div class="gallery-filters" role="group" aria-label="Filtrar galeria">
+              <button type="button" class="gallery-filter is-active" data-gallery-filter="all" aria-pressed="true">Todos</button>
+              <button type="button" class="gallery-filter" data-gallery-filter="project" aria-pressed="false">Projetos</button>
+              <button type="button" class="gallery-filter" data-gallery-filter="event" aria-pressed="false">Eventos</button>
+            </div>
+            <div class="gallery-navigation" aria-label="Navegação da galeria">
+              <button type="button" class="gallery-arrow" data-gallery-prev aria-label="Ver itens anteriores" aria-controls="project-gallery-track" disabled>
+                <svg class="arrow-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="m10 3-5 5 5 5M5 8h8"></path></svg>
+              </button>
+              <button type="button" class="gallery-arrow" data-gallery-next aria-label="Ver próximos itens" aria-controls="project-gallery-track">
+                <svg class="arrow-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5m5-5H3"></path></svg>
+              </button>
+            </div>
+          </div>
+          <div class="project-gallery-track" id="project-gallery-track" data-gallery-track tabindex="0" aria-label="Galeria horizontal de projetos e eventos">
+            <article class="gallery-card gallery-event-card" data-gallery-item data-gallery-type="event">
+              <div class="gallery-event-visual gallery-event-visual-single">
+                <img src="public/images/hackathon-dibb-premiacao-terceiro-lugar.jpg" alt="Equipe recebendo o prêmio de terceiro lugar" width="768" height="1024" loading="lazy">
+              </div>
+              <div class="gallery-card-content">
+                <div class="gallery-card-meta"><span>EVENTO · HACKATHON DIBB 2026</span><span>3º LUGAR</span></div>
+                <h3>Rota Viva</h3>
+                <p>Em Belém, criamos uma proposta para enfrentar barreiras de mobilidade com rotas adaptadas, visão computacional e participação cidadã. O MVP foi pensado para toda a região de Belém.</p>
+                <p>Contribuí com a arquitetura e estruturação do banco de dados. Após três dias de trabalho em equipe, conquistamos o 3º lugar e o prêmio de R$ 2.000,00.</p>
+              </div>
+            </article>
+            <article class="project-card" data-reveal>
             <div class="project-visual visual-blue"><span>01</span><small>REPOSITÓRIO NO GITHUB</small></div>
             <div class="project-content">
               <div class="project-meta"><span>PROJETO 01</span><span>SISTEMA WEB</span></div>
-              <h3>Sistema de Gestão para Conveniência — Conveniência Caixa</h3>
+              <h3>Conveniência Caixa — gestão comercial</h3>
               <p>Sistema web para gerenciamento de caixa, comandas, produtos, estoque, vendas e relatórios financeiros.</p>
               <div class="tag-row"><span>next.js</span><span>javascript</span><span>prisma orm</span><span>postgresql</span><span>neon</span><span>vercel</span></div>
               <div class="project-links"><a href="https://github.com/keevinsantoos/conveniencia-caixa-next" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true"><svg class="arrow-icon" viewBox="0 0 16 16" focusable="false"><path d="M4 12 12 4M5 4h7v7"/></svg></span></a></div>
@@ -188,22 +213,56 @@
             <div class="project-visual visual-blue"><span>05</span><small>APLICAÇÃO ONLINE</small></div>
             <div class="project-content">
               <div class="project-meta"><span>PROJETO 05</span><span>CISEB</span></div>
-              <h3>Sistema de Plano de Aula — CISEB</h3>
-              <p>Aplicação web desenvolvida para criação e organização de planos de aula, com recursos de inteligência artificial. Projeto hospedado e disponível para acesso online.</p>
-              <div class="tag-row"><span>google ai studio</span><span>gemini</span><span>vercel</span></div>
+              <h3>Gestão e Planejamento Pedagógico — CISEB</h3>
+              <p>Plataforma para gestão pedagógica com planejamento de aulas, acompanhamento e recursos de inteligência artificial para apoiar educadores.</p>
+              <div class="tag-row"><span>react</span><span>typescript</span><span>express</span><span>firebase</span><span>gemini</span></div>
               <div class="project-links">
                 <a href="https://cisebmag.vercel.app/" target="_blank" rel="noopener noreferrer">Abrir aplicação <span aria-hidden="true"><svg class="arrow-icon" viewBox="0 0 16 16" focusable="false"><path d="M4 12 12 4M5 4h7v7"/></svg></span></a>
-                <a href="https://github.com/keevinsantoos/plano-de-aula" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true"><svg class="arrow-icon" viewBox="0 0 16 16" focusable="false"><path d="M4 12 12 4M5 4h7v7"/></svg></span></a>
+                <a href="https://github.com/keevinsantoos/ciseb-gestao-e-planejamento-pedagogico" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true"><svg class="arrow-icon" viewBox="0 0 16 16" focusable="false"><path d="M4 12 12 4M5 4h7v7"/></svg></span></a>
               </div>
             </div>
           </article>
-          <article class="project-card" data-reveal><div class="project-visual visual-blue"><span>06</span><small>PRÉVIA NÃO INFORMADA</small></div><div class="project-content"><div class="project-meta"><span>PROJETO 06</span><span>DOMÍNIO NÃO INFORMADO</span></div><h3>Plataforma Feira de Ciências — SEDUC-PA</h3><p>Sistema completo de inscrição e divulgação de projetos científicos da rede estadual do Pará. Arquitetura MVC no backend, autenticação JWT, validação em duas camadas e frontend em Next.js com fluxo de cadastro em etapas.</p><div class="tag-row"><span>next.js</span><span>express</span><span>postgresql</span><span>typescript</span></div><span class="project-link-unavailable">Link não informado</span></div></article>
-          <article class="project-card" data-reveal><div class="project-visual visual-green"><span>07</span><small>PRÉVIA NÃO INFORMADA</small></div><div class="project-content"><div class="project-meta"><span>PROJETO 07</span><span>DOMÍNIO NÃO INFORMADO</span></div><h3>Central de Chamados CISEB</h3><p>Helpdesk completo rodando 100% em Google Workspace — perfis de usuário/técnico/admin, categorias com SLA, notificações por e-mail e anexos via Drive.</p><div class="tag-row"><span>apps script</span><span>sheets</span><span>gmail api</span></div><span class="project-link-unavailable">Link não informado</span></div></article>
-          <article class="project-card" data-reveal><div class="project-visual visual-gray"><span>08</span><small>PRÉVIA NÃO INFORMADA</small></div><div class="project-content"><div class="project-meta"><span>PROJETO 08</span><span>DOMÍNIO NÃO INFORMADO</span></div><h3>Bot de Verificação de Agenda</h3><p>Automação em Python que monitora o Google Calendar em intervalos programados, autenticando via OAuth2 e preparando disparo de avisos automáticos.</p><div class="tag-row"><span>python</span><span>google calendar api</span><span>oauth2</span></div><span class="project-link-unavailable">Link não informado</span></div></article>
-          <article class="project-card" data-reveal><div class="project-visual visual-green"><span>09</span><small>PRÉVIA NÃO INFORMADA</small></div><div class="project-content"><div class="project-meta"><span>PROJETO 09</span><span>DOMÍNIO NÃO INFORMADO</span></div><h3>Automação de Convocação — CISEB</h3><p>Script que lê uma planilha de matrículas selecionadas e dispara convocações automáticas, controlando status de envio e evitando duplicidade de contato por aluno.</p><div class="tag-row"><span>python</span><span>gspread</span><span>selenium</span></div><span class="project-link-unavailable">Link não informado</span></div></article>
-          <article class="project-card" data-reveal><div class="project-visual visual-blue"><span>10</span><small>PRÉVIA NÃO INFORMADA</small></div><div class="project-content"><div class="project-meta"><span>PROJETO 10</span><span>DOMÍNIO NÃO INFORMADO</span></div><h3>Totem CISEB — Check-in QR Code</h3><p>Kiosk de presença via QR Code em Next.js integrado a Google Sheets, com arquitetura modular e camada de API própria.</p><div class="tag-row"><span>next.js</span><span>react</span><span>sheets api</span></div><span class="project-link-unavailable">Link não informado</span></div></article>
+          <article class="project-card" data-reveal>
+            <div class="project-visual visual-green"><span>06</span><small>API REST</small></div>
+            <div class="project-content">
+              <div class="project-meta"><span>PROJETO 06</span><span>MARKETPLACE</span></div>
+              <h3>ShopeGo — Back-end Mobile</h3>
+              <p>API para marketplace integrada a Firebase, com catálogo de produtos, pedidos, controle de estoque e pagamentos via Mercado Pago.</p>
+              <div class="tag-row"><span>typescript</span><span>fastify</span><span>firebase</span><span>mercado pago</span><span>vitest</span></div>
+              <div class="project-links"><a href="https://github.com/keevinsantoos/ShopeGo-BackEnd-Mobile" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true"><svg class="arrow-icon" viewBox="0 0 16 16" focusable="false"><path d="M4 12 12 4M5 4h7v7"/></svg></span></a></div>
+            </div>
+          </article>
+          <article class="project-card" data-reveal>
+            <div class="project-visual visual-blue"><span>07</span><small>MONITORAMENTO AMBIENTAL</small></div>
+            <div class="project-content">
+              <div class="project-meta"><span>PROJETO 07</span><span>COLABORAÇÃO</span></div>
+              <h3>EcoMonitor — monitoramento ambiental</h3>
+              <p>Participei do desenvolvimento de uma plataforma para registrar e analisar queimadas e desmatamento na Amazônia Legal e no Pará, com mapa interativo, relatórios, informações ambientais e assistente de IA.</p>
+              <div class="tag-row"><span>vue 3</span><span>vite</span><span>python</span><span>fastapi</span><span>inteligência artificial</span></div>
+              <div class="project-links"><a href="mailto:kevinhenriqueng@gmail.com?subject=Sobre%20o%20EcoMonitor">Conversar sobre o projeto</a></div>
+            </div>
+          </article>
+          <article class="project-card" data-reveal>
+            <div class="project-visual visual-green"><span>08</span><small>MOBILIZAÇÃO COMUNITÁRIA</small></div>
+            <div class="project-content">
+              <div class="project-meta"><span>PROJETO 08</span><span>PEDREIRA · BELÉM</span></div>
+              <h3>Território Vivo — mobilização comunitária</h3>
+              <p>Participei da construção de um MVP voltado a toda a região de Belém. A plataforma reúne portal de indicadores, propostas e ações coletivas, API REST e banco de dados para acompanhar ofertas e entregas no território.</p>
+              <div class="tag-row"><span>angular</span><span>nestjs</span><span>postgresql</span><span>prisma</span><span>maplibre</span></div>
+              <div class="project-links"><a href="mailto:kevinhenriqueng@gmail.com?subject=Sobre%20o%20Territ%C3%B3rio%20Vivo">Conversar sobre o projeto</a></div>
+            </div>
+          </article>
+          <article class="project-card" data-reveal><div class="project-visual visual-blue"><span>09</span><small>PROJETO INSTITUCIONAL</small></div><div class="project-content"><div class="project-meta"><span>PROJETO 09</span><span>SEDUC-PA</span></div><h3>Plataforma Feira de Ciências — SEDUC-PA</h3><p>Sistema completo de inscrição e divulgação de projetos científicos da rede estadual do Pará. Arquitetura MVC no backend, autenticação JWT, validação em duas camadas e frontend em Next.js com fluxo de cadastro em etapas.</p><div class="tag-row"><span>next.js</span><span>express</span><span>postgresql</span><span>typescript</span></div><div class="project-links"><a href="mailto:kevinhenriqueng@gmail.com?subject=Sobre%20a%20Plataforma%20Feira%20de%20Ci%C3%AAncias">Conversar sobre o projeto</a></div></div></article>
+          <article class="project-card" data-reveal><div class="project-visual visual-green"><span>10</span><small>FERRAMENTA INTERNA</small></div><div class="project-content"><div class="project-meta"><span>PROJETO 10</span><span>CISEB</span></div><h3>Central de Chamados CISEB</h3><p>Helpdesk completo rodando 100% em Google Workspace — perfis de usuário/técnico/admin, categorias com SLA, notificações por e-mail e anexos via Drive.</p><div class="tag-row"><span>apps script</span><span>sheets</span><span>gmail api</span></div><div class="project-links"><a href="mailto:kevinhenriqueng@gmail.com?subject=Sobre%20a%20Central%20de%20Chamados%20CISEB">Conversar sobre o projeto</a></div></div></article>
+          <article class="project-card" data-reveal><div class="project-visual visual-gray"><span>11</span><small>AUTOMAÇÃO</small></div><div class="project-content"><div class="project-meta"><span>PROJETO 11</span><span>GOOGLE CALENDAR</span></div><h3>Bot de Verificação de Agenda</h3><p>Automação em Python que monitora o Google Calendar em intervalos programados, autenticando via OAuth2 e preparando disparo de avisos automáticos.</p><div class="tag-row"><span>python</span><span>google calendar api</span><span>oauth2</span></div><div class="project-links"><a href="mailto:kevinhenriqueng@gmail.com?subject=Sobre%20o%20Bot%20de%20Verifica%C3%A7%C3%A3o%20de%20Agenda">Conversar sobre o projeto</a></div></div></article>
+          <article class="project-card" data-reveal><div class="project-visual visual-green"><span>12</span><small>AUTOMAÇÃO</small></div><div class="project-content"><div class="project-meta"><span>PROJETO 12</span><span>CISEB</span></div><h3>Automação de Convocação — CISEB</h3><p>Script que lê uma planilha de matrículas selecionadas e dispara convocações automáticas, controlando status de envio e evitando duplicidade de contato por aluno.</p><div class="tag-row"><span>python</span><span>gspread</span><span>selenium</span></div><div class="project-links"><a href="mailto:kevinhenriqueng@gmail.com?subject=Sobre%20a%20Automa%C3%A7%C3%A3o%20de%20Convoca%C3%A7%C3%A3o%20CISEB">Conversar sobre o projeto</a></div></div></article>
+          <article class="project-card" data-reveal><div class="project-visual visual-blue"><span>13</span><small>SISTEMA WEB</small></div><div class="project-content"><div class="project-meta"><span>PROJETO 13</span><span>CISEB</span></div><h3>Totem CISEB — Check-in QR Code</h3><p>Kiosk de presença via QR Code em Next.js integrado a Google Sheets, com arquitetura modular e camada de API própria.</p><div class="tag-row"><span>next.js</span><span>react</span><span>sheets api</span></div><div class="project-links"><a href="mailto:kevinhenriqueng@gmail.com?subject=Sobre%20o%20Totem%20CISEB%20de%20Check-in">Conversar sobre o projeto</a></div></div></article>
+          </div>
+          <div class="gallery-footer">
+            <span class="gallery-count" data-gallery-status aria-live="polite"></span>
+            <p>Passe o cursor para expandir; toque, arraste ou use as setas para navegar.</p>
+          </div>
         </div>
-        <div class="testimonial-inline" data-reveal><p class="eyebrow"><span class="eyebrow-line"></span>DEPOIMENTOS</p><h3>O que dizem sobre o trabalho</h3><p>Depoimento não informado. <span>Nome e local a adicionar</span></p></div>
       </section>
 
       <section class="education-section portfolio-section section-band" id="formacao" aria-labelledby="education-title">
@@ -274,7 +333,7 @@
             <a href="mailto:kevinhenriqueng@gmail.com"><span>E-mail</span><strong>kevinhenriqueng@gmail.com</strong><span aria-hidden="true"><svg class="arrow-icon" viewBox="0 0 16 16" focusable="false"><path d="M4 12 12 4M5 4h7v7"/></svg></span></a>
             <a href="https://www.linkedin.com/in/kevin-santos-9b450a326" target="_blank" rel="noopener noreferrer"><span>LinkedIn</span><strong>Kevin Santos</strong><span aria-hidden="true"><svg class="arrow-icon" viewBox="0 0 16 16" focusable="false"><path d="M4 12 12 4M5 4h7v7"/></svg></span></a>
             <a href="https://github.com/keevinsantoos" target="_blank" rel="noopener noreferrer"><span>GitHub</span><strong>@keevinsantoos</strong><span aria-hidden="true"><svg class="arrow-icon" viewBox="0 0 16 16" focusable="false"><path d="M4 12 12 4M5 4h7v7"/></svg></span></a>
-            <a href="public/cv.pdf"><span>Currículo</span><strong>Baixar CV</strong><span aria-hidden="true"><svg class="arrow-icon" viewBox="0 0 16 16" focusable="false"><path d="M8 3v10m0 0 4-4m-4 4L4 9"/></svg></span></a>
+            <a href="public/cv.pdf" download="kevin-santos-cv.pdf"><span>Currículo</span><strong>Baixar CV</strong><span aria-hidden="true"><svg class="arrow-icon" viewBox="0 0 16 16" focusable="false"><path d="M8 3v10m0 0 4-4m-4 4L4 9"/></svg></span></a>
           </div>
         </div>
       </section>

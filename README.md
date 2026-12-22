@@ -9,13 +9,14 @@ complementares. O visual e as interações ficam em `src/styles.css` e
 
 Para servir os arquivos-fonte durante o desenvolvimento:
 
-```powershell
-py -m http.server 4173 --directory src
+```sh
+python3 -m http.server 4173 --directory src
 ```
 
-Acesse `http://localhost:4173/`. Para gerar a pasta de publicação localmente:
+No Windows, use `py` no lugar de `python3`. Acesse
+`http://localhost:4173/`. Para gerar a pasta de publicação localmente:
 
-```powershell
+```sh
 npm run build
 ```
 

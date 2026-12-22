@@ -63,7 +63,6 @@ function createStackChip([name, category, icon]) {
     image.alt = "";
     image.width = 20;
     image.height = 20;
-    image.loading = "lazy";
     chip.append(image);
   }
 
@@ -115,7 +114,6 @@ if (stackGroups) {
       image.alt = "";
       image.width = 18;
       image.height = 18;
-      image.loading = "lazy";
       technology.append(image);
     }
     const label = document.createElement("span");
@@ -152,13 +150,24 @@ function updateLocalClocks() {
 updateLocalClocks();
 window.setInterval(updateLocalClocks, 30_000);
 
+function getScrollBehavior() {
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ? "auto"
+    : "smooth";
+}
+
 const menuToggle = document.querySelector(".menu-toggle");
 const navigation = document.querySelector(".main-navigation");
 if (menuToggle && navigation) {
+  const updateNavigationInert = () => {
+    navigation.inert = window.matchMedia("(max-width: 810px)").matches
+      && menuToggle.getAttribute("aria-expanded") !== "true";
+  };
   const closeMenu = () => {
     menuToggle.setAttribute("aria-expanded", "false");
     menuToggle.setAttribute("aria-label", "Abrir menu");
     navigation.classList.remove("is-open");
+    updateNavigationInert();
   };
 
   menuToggle.addEventListener("click", () => {
@@ -166,8 +175,11 @@ if (menuToggle && navigation) {
     menuToggle.setAttribute("aria-expanded", String(!isOpen));
     menuToggle.setAttribute("aria-label", isOpen ? "Abrir menu" : "Fechar menu");
     navigation.classList.toggle("is-open", !isOpen);
+    updateNavigationInert();
   });
 
+  window.addEventListener("resize", updateNavigationInert);
+  updateNavigationInert();
   navigation.addEventListener("click", (event) => {
     if (event.target instanceof HTMLAnchorElement) closeMenu();
   });
@@ -177,6 +189,102 @@ if (menuToggle && navigation) {
   document.addEventListener("click", (event) => {
     if (!navigation.contains(event.target) && !menuToggle.contains(event.target)) closeMenu();
   });
+}
+
+const projectGallery = document.querySelector("[data-project-gallery]");
+if (projectGallery) {
+  const galleryTrack = projectGallery.querySelector("[data-gallery-track]");
+  const projectCards = galleryTrack.querySelectorAll(".project-card");
+
+  projectCards.forEach((card) => {
+    card.classList.remove("is-visible");
+    card.classList.add("gallery-card");
+    card.removeAttribute("data-reveal");
+    card.dataset.galleryItem = "";
+    card.dataset.galleryType = "project";
+  });
+
+  const galleryItems = [...galleryTrack.querySelectorAll("[data-gallery-item]")];
+  const filterButtons = [...projectGallery.querySelectorAll("[data-gallery-filter]")];
+  const previousButton = projectGallery.querySelector("[data-gallery-prev]");
+  const nextButton = projectGallery.querySelector("[data-gallery-next]");
+  const status = projectGallery.querySelector("[data-gallery-status]");
+
+  const setActiveGalleryItem = (activeItem) => {
+    galleryItems.forEach((item) => {
+      const isActive = item === activeItem;
+      const content = item.querySelector(".gallery-card-content, .project-content");
+      item.classList.toggle("is-active", isActive);
+      if (isActive) item.setAttribute("aria-current", "true");
+      else item.removeAttribute("aria-current");
+      if (content) content.setAttribute("aria-hidden", String(!isActive));
+    });
+    window.requestAnimationFrame(updateGalleryNavigation);
+    window.setTimeout(updateGalleryNavigation, 360);
+  };
+
+  const updateGalleryNavigation = () => {
+    const maxScroll = galleryTrack.scrollWidth - galleryTrack.clientWidth;
+    previousButton.disabled = maxScroll <= 1 || galleryTrack.scrollLeft <= 1;
+    nextButton.disabled = maxScroll <= 1 || galleryTrack.scrollLeft >= maxScroll - 1;
+  };
+
+  galleryItems.forEach((item) => {
+    item.tabIndex = 0;
+    item.addEventListener("pointerenter", () => setActiveGalleryItem(item));
+    item.addEventListener("focusin", () => setActiveGalleryItem(item));
+    item.addEventListener("click", (event) => {
+      if (event.target instanceof Element && event.target.closest("a, button")) return;
+      setActiveGalleryItem(item);
+    });
+  });
+  setActiveGalleryItem(galleryItems[0] ?? null);
+
+  filterButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      const filter = button.dataset.galleryFilter;
+      const visibleItems = galleryItems.filter((item) => {
+        const isVisible = filter === "all" || item.dataset.galleryType === filter;
+        item.hidden = !isVisible;
+        return isVisible;
+      });
+
+      filterButtons.forEach((filterButton) => {
+        const isActive = filterButton === button;
+        filterButton.classList.toggle("is-active", isActive);
+        filterButton.setAttribute("aria-pressed", String(isActive));
+      });
+
+      setActiveGalleryItem(visibleItems[0] ?? null);
+      galleryTrack.scrollTo({ left: 0, behavior: getScrollBehavior() });
+      status.textContent = `${visibleItems.length} ${visibleItems.length === 1 ? "item" : "itens"}`;
+      window.requestAnimationFrame(updateGalleryNavigation);
+    });
+  });
+
+  const scrollGallery = (direction) => {
+    const visibleItems = galleryItems.filter((item) => !item.hidden);
+    if (!visibleItems.length) return;
+    const activeIndex = visibleItems.findIndex((item) => item.classList.contains("is-active"));
+    const targetIndex = Math.max(0, Math.min(visibleItems.length - 1, activeIndex + direction));
+    const targetItem = visibleItems[targetIndex];
+    setActiveGalleryItem(targetItem);
+
+    const trackRect = galleryTrack.getBoundingClientRect();
+    const itemRect = targetItem.getBoundingClientRect();
+    galleryTrack.scrollTo({
+      left: galleryTrack.scrollLeft + itemRect.left - trackRect.left,
+      behavior: getScrollBehavior(),
+    });
+  };
+
+  previousButton.addEventListener("click", () => scrollGallery(-1));
+  nextButton.addEventListener("click", () => scrollGallery(1));
+  galleryTrack.addEventListener("scroll", updateGalleryNavigation, { passive: true });
+  window.addEventListener("resize", updateGalleryNavigation);
+
+  status.textContent = `${galleryItems.length} itens`;
+  updateGalleryNavigation();
 }
 
 const revealElements = document.querySelectorAll("[data-reveal]");
@@ -217,5 +325,10 @@ if ("IntersectionObserver" in window && linkedSections.length) {
 }
 
 document.querySelectorAll("[data-go-top]").forEach((button) => {
-  button.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+  button.addEventListener("click", () => window.scrollTo({
+    top: 0,
+    behavior: getScrollBehavior(),
+  }));
 });
+
+document.documentElement.classList.add("js-enabled");
